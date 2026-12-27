@@ -1,26 +1,20 @@
-# Simple Blockchain (Assignment 1)
+---
 
-A simplified Bitcoin-style blockchain implemented in pure Python without any external or cryptographic libraries.
+## Assignment 2: Accounts, Signatures, UTXO & Proof of Stake
 
-## Project Structure
+Implemented on branch `assignment-2` without modifying Assignment 1's Proof of Work chain (`chain.json`).
 
-- `hash_module/sha256.py` - Custom SHA-256 hash function (FIPS 180-4) and avalanche effect check.
-- `blockchain/merkle.py` - Merkle tree root calculation, proof generation, and proof verification.
-- `blockchain/block.py` - Block structure, genesis block creation, and shared JSON storage (`chain.json`).
-- `blockchain/mining.py` - Proof-of-Work mining with difficulty prefix `00` and mining reward.
-- `blockchain/verify.py` - Full blockchain integrity verification (indices, previous hashes, Merkle roots, block hashes, PoW).
-- `tests/test_all.py` - Automated unit tests covering all modules.
-- `main.py` - Interactive console client supporting multiple concurrent terminal windows.
+### Structure
+- `crypto/rsa.py` — custom RSA (`mod_pow`, `extended_gcd`, `mod_inverse`, Miller–Rabin `is_prime`, `generate_keys`, `encrypt`/`decrypt`).
+- `crypto/signature.py` — digital signatures using `hash_module/sha256.py` and `crypto/rsa.py`.
+- `blockchain/wallet.py` — account creation and balance calculation from UTXO (private keys stored only in `.gitignore`-protected `wallet.json`).
+- `blockchain/transactions.py` — UTXO transactions (`genesis`, `faucet`, `reward`, `transfer`, `stake`, `unstake`) with 8 validation rules.
+- `blockchain/pos.py` — Proof of Stake consensus (`chain_pos.json`), deterministic validator selection, block rewards, and 100-block experiment.
+- `blockchain/verify_pos.py` — full chain verification from genesis, checking hashes, Merkle roots, signatures, validators, UTXO, and total coin supply.
+- `main_pos.py` — interactive CLI wallet and blockchain explorer.
+- `tests/test_pos.py` — automated tests for RSA, signatures, and 4 attack scenarios.
 
-## Requirements
-
-- Python 3.10+
-- No external packages required (uses only standard library modules `json`, `os`, `datetime`, `unittest`, `tempfile`).
-
-## How to Run
-
-### Run the Console Client
-Open one or more terminals in the project root directory and run:
-
+### How to Run
+Run the interactive CLI & explorer:
 ```bash
-python main.py
+python main_pos.py
